@@ -1,0 +1,645 @@
+/*
+ * Tema: Dark Mode Fixo (Fundo Preto/Escuro, Letras Brancas)
+ * Foco: Visual Clean, Suave e Intuitivo.
+ * Destaque: #FCBA28 (Laranja).
+ */
+
+/* ================================================= */
+/* CONFIGURAÇÃO BASE E TRANSITIONS GERAIS */
+/* ================================================= */
+html, body {
+    width: 100%;
+    overflow-x: hidden; /* Garante que o overflow seja contido */
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #1e1e1e; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: background 0.4s ease; 
+    color: #f0f0f0;
+}
+
+/* ================================================= */
+/* TELA DE LOGIN / SELEÇÃO DE SETOR (CONTAINER GERAL) */
+/* ================================================= */
+
+/* TELAS DE LOGIN E SELEÇÃO DE SETOR: CENTRADO VERTICALMENTE */
+#login-screen, #sector-selection-screen {
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    min-height: 100vh;
+    background-color: #1e1e1e;
+    padding: 20px;
+    transition: opacity 0.4s ease; 
+    box-sizing: border-box; 
+}
+
+/* TELA DO APLICATIVO PRINCIPAL: ALINHA AO TOPO */
+#app-container {
+    display: flex;
+    justify-content: flex-start; /* Alinha à esquerda para o layout sidebar/main-content */
+    align-items: flex-start; 
+    min-height: 100vh;
+    background-color: #1e1e1e;
+    padding: 0; /* Remove padding que pode causar overflow */
+    transition: opacity 0.4s ease; 
+    box-sizing: border-box; 
+}
+
+
+/* Container que define a largura da tela de LOGIN (Minimalista) */
+.login-container {
+    max-width: 300px; 
+    width: 90%;
+    text-align: center; 
+}
+
+/* Garante que o container da tela de seleção de setor use a largura correta para os cards */
+#sector-selection-screen .login-container {
+    max-width: 900px;
+    width: 95%;
+    text-align: center; 
+}
+
+/* ------------------------------------------------ */
+/* ESTILO PARA O TÍTULO E A LINHA SEPARADORA #FCBA28 */
+/* ------------------------------------------------ */
+.login-container h2 {
+    font-size: 24px;
+    margin-bottom: 5px; 
+    color: #f0f0f0;
+    padding: 0; 
+    text-align: center; 
+}
+
+.login-container h2::after {
+    content: '';
+    display: block;
+    width: 100%; 
+    height: 3px;
+    background-color: #FCBA28; 
+    margin: 10px auto 25px auto; 
+    border-radius: 2px;
+}
+/* ------------------------------------------------ */
+
+/* Estilos de input e botão na tela de Login */
+input[type="text"], input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    background-color: #444444; 
+    border: 1px solid #555;
+    color: #f0f0f0; 
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 16px;
+    transition: border-color 0.2s;
+}
+
+input[type="text"]:focus, input[type="password"]:focus {
+    border-color: #FCBA28;
+    outline: none;
+}
+
+/* AJUSTE FINAL DO BOTÃO ENTRAR: Largura de conteúdo e centralizado */
+.login-container form .card-btn.active {
+    margin-top: 15px;
+    font-size: 16px;
+    padding: 12px 30px; 
+    
+    display: inline-block; 
+    width: auto; 
+}
+
+.error-message {
+    color: #FF5252; 
+    font-weight: 600;
+    margin-top: 10px;
+    text-align: center;
+}
+
+/* ================================================= */
+/* TELA DE SELEÇÃO DE SETOR (CARDS) */
+/* ================================================= */
+
+.sector-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); 
+    gap: 15px;
+    max-width: 100%;
+    margin: 20px auto;
+}
+
+.sector-card {
+    padding: 15px 10px; 
+    cursor: pointer;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.25); 
+    transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+    background-color: #2c2c2c;
+    min-width: 100px; 
+}
+
+.sector-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 8px 12px rgba(0, 0, 0, 0.4); 
+    background-color: #383838;
+}
+
+/* Novo: Estilo quando o card de setor está ativo (selecionado) */
+.sector-card.active-sector {
+    background-color: #FCBA28 !important; 
+    color: #000000;
+    font-weight: 700;
+    border: 1px solid #FFC94F;
+}
+
+.sector-card h3 {
+    font-size: 13px; 
+    color: #f0f0f0;
+    margin: 8px 0 0 0;
+    line-height: 1.2;
+}
+
+.sector-card:hover h3 {
+    color: #f0f0f0;
+}
+
+.sector-card .icon {
+    font-size: 28px; 
+}
+
+@media (max-width: 768px) {
+    .sector-grid {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    }
+    #sector-selection-screen .login-container {
+        max-width: 400px;
+    }
+}
+
+
+/* ================================================= */
+/* TELA DE APLICATIVO PRINCIPAL */
+/* ================================================= */
+
+/* Sidebar */
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    background-color: #242424;
+    padding: 20px; 
+    border-radius: 0 16px 16px 0;
+    box-shadow: 2px 0px 10px rgba(0, 0, 0, 0.3);
+    position: fixed;
+    top: 0;
+    left: 0;
+    transition: background 0.25s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar h2 {
+    font-size: 18px; 
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #FCBA28;
+    padding-left: 5px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-grow: 1; 
+}
+
+.sidebar .logout-btn {
+    margin-top: auto; 
+    background-color: #444444;
+    color: #f0f0f0;
+}
+
+.sidebar .logout-btn:hover {
+    background-color: #FFC94F; 
+    color: #000000;
+}
+
+/* Menu Items (Botões da Sidebar) */
+.menu-item {
+    padding: 12px 15px; 
+    margin-bottom: 8px; 
+    font-size: 15px; 
+    font-weight: 500;
+    background-color: #383838;
+    border-radius: 10px; 
+    color: #f0f0f0;
+    box-shadow: 0px 1px 5px rgba(0, 0, 0, 0.2); 
+    transition: 0.25s ease;
+    cursor: pointer;
+    user-select: none;
+    display: block; 
+    text-decoration: none; 
+}
+
+.menu-item:hover {
+    transform: translateX(3px); 
+    background-color: #444444;
+}
+
+/* Aba ativa (Cor de destaque #FCBA28) */
+.menu-item.active {
+    background-color: #FCBA28;
+    color: #000000;
+    font-weight: 600;
+    transform: translateX(3px);
+    box-shadow: 0px 0px 8px rgba(252, 186, 40, 0.5); 
+}
+
+/* AJUSTE PARA O BOTÃO 'VOLTAR AO SELETOR' */
+.sidebar .menu-item[onclick="renderSectorSelection()"] {
+    background-color: #FCBA28 !important; 
+    color: #000 !important; 
+    font-weight: 700 !important; 
+}
+.sidebar .menu-item[onclick="renderSectorSelection()"]:hover {
+    background-color: #FFC94F !important; 
+    color: #000 !important;
+}
+
+
+/* Área Principal */
+.main-content {
+    margin-left: 300px;
+    padding: 30px;
+    width: calc(100% - 300px); /* Usa a largura restante da tela */
+    box-sizing: border-box; /* Garante que o padding não cause overflow */
+    color: #f0f0f0;
+}
+
+/* Novo: Define uma altura mínima para o conteúdo principal */
+#conteudo {
+    min-height: calc(100vh - 60px); 
+    transition: all 0.2s; 
+}
+
+
+/* Cartões de Conteúdo */
+.card {
+    background-color: #2c2c2c;
+    padding: 18px 22px; 
+    margin: 15px 0; 
+    border-radius: 12px; 
+    box-shadow: 0px 0px 6px rgba(0, 0, 0, 0.2); 
+    transition: 0.2s ease-in-out, background 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-1px); 
+    box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.3); 
+}
+
+/* Ajuste para cabeçalhos dentro do card */
+.card h2, .card h3 {
+    color: #f0f0f0; 
+}
+
+/* Ajuste para alertas de erro (manter destaque visual) */
+.card-alerta-erro {
+    border: 3px solid #FF5252; 
+    background-color: #381212 !important; 
+    box-shadow: 0 0 10px rgba(255, 82, 82, 0.5) !important;
+    color: #f0f0f0;
+}
+.card-alerta-erro p {
+    color: #f0f0f0;
+}
+
+/* Card de Sucesso/Neutro para o Fluxo (Minimalista Laranja #FCBA28) */
+.card-alerta-sucesso {
+    background-color: #2c2c2c !important; 
+    border: 3px solid #FCBA28; 
+    box-shadow: 0 0 8px rgba(252, 186, 40, 0.3) !important;
+    padding: 18px 22px; 
+    margin: 15px 0; 
+    border-radius: 12px; 
+    color: #f0f0f0;
+}
+.card-alerta-sucesso h3 {
+    color: #FCBA28; 
+    margin-top: 0;
+}
+
+/* Cards mini e time (Colaboradores) */
+.card-mini, .card-time {
+    background: #383838;
+    padding: 15px; 
+    border-radius: 10px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.2);
+    margin: 10px 0; 
+    
+    min-height: auto; 
+    max-height: none;
+    overflow-y: visible;
+
+    box-sizing: border-box; 
+}
+
+.card-mini h3, .card-time h3 {
+    margin-top: 0;
+    font-size: 16px;
+    color: #FCBA28; 
+}
+
+.card-time ul {
+    list-style: disc;
+    margin-left: 20px;
+    padding-left: 0;
+    font-size: 14px;
+    max-height: none; 
+    overflow-y: visible; 
+    padding-right: 0; 
+}
+.card-time li {
+    margin-bottom: 3px;
+    color: #f0f0f0;
+}
+
+
+/* ================================================= */
+/* HIERARQUIA / FLUXO DE DECISÃO */
+/* ================================================= */
+
+.hierarquia {
+    margin: 8px 0; 
+    padding: 0;
+}
+
+.card-btn {
+    background: #383838;
+    border: 1px solid #484848; 
+    border-radius: 10px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.2); 
+    cursor: pointer;
+    text-align: left;
+    
+    font-size: 15px; 
+    font-weight: 500; 
+    color: #f0f0f0;
+    
+    transition: 0.3s;
+    display: block; 
+    width: 100%;
+    padding: 12px 15px; 
+    margin: 10px 0; 
+
+    min-height: 48px; 
+    white-space: normal; 
+    line-height: 1.3; 
+}
+
+.card-btn:hover {
+    background: #444444;
+    transform: none; 
+}
+
+/* Item de Hierarquia Ativo (Diretor) */
+.hierarquia .card-btn.active {
+    background-color: #FCBA28;
+    color: #000000;
+    box-shadow: 0px 0px 8px rgba(252, 186, 40, 0.6); 
+    border: 1px solid #FCBA28; /* Borda de destaque */
+}
+
+/* Botões de sub-nível (Gestores/Fases) */
+.card-btn.sub {
+    margin-left: 15px; 
+    width: calc(100% - 15px);
+    background: #444444;
+    border: 1px solid #555555;
+    color: #f0f0f0;
+}
+.card-btn.sub:hover {
+    background: #555555;
+}
+
+/* Sub-nível Ativo (Gestores/Fases Ativas) */
+.card-btn.sub.active {
+    background-color: #FCBA28; 
+    color: #000000; 
+    font-weight: 600;
+    transform: none;
+    box-shadow: 0px 0px 6px rgba(252, 186, 40, 0.4);
+    border: 1px solid #FCBA28;
+}
+
+.nivel {
+    padding-left: 15px; 
+    margin-top: -3px; 
+}
+
+/* Fluxo de Decisão (SIM/NÃO) */
+.botoes-fluxo {
+    display: flex;
+    gap: 10px; 
+    margin-top: 10px; 
+}
+
+.botoes-fluxo-mini .card-btn.mini {
+    flex-grow: 0; 
+    width: 80px; 
+    text-align: center;
+    padding: 10px 5px; 
+    font-size: 14px;
+    font-weight: 600;
+    background: #444444; 
+    color: #f0f0f0;
+    min-height: 40px; 
+}
+.botoes-fluxo-mini .card-btn.mini:hover {
+    background: #555555;
+}
+
+/* Botão de Fluxo Ativo (SIM/NÃO Ativo) */
+.botoes-fluxo .card-btn.active {
+    background-color: #FCBA28; 
+    color: #000000; 
+    box-shadow: 0px 2px 6px rgba(252, 186, 40, 0.4); 
+    transform: none;
+}
+
+.flow-arrow {
+    margin: 15px 0;
+    padding: 10px 0;
+    text-align: center;
+}
+
+.flow-arrow p {
+    font-size: 20px;
+    font-weight: 700;
+    color: #FCBA28; 
+    margin: 0;
+}
+
+/* Link de Contato Rápido no Dark Mode */
+.contato-rapido {
+    color: #FCBA28; 
+    text-decoration: none;
+}
+.contato-rapido:hover {
+    color: #FFC94F;
+    text-decoration: underline;
+}
+
+/* ================================================= */
+/* CLASSES ESSENCIAIS PARA FUNCIONALIDADE E TRANSIÇÃO */
+/* ================================================= */
+
+.oculto {
+    display: none !important; 
+}
+
+.fade-out {
+    opacity: 0 !important; 
+    pointer-events: none; 
+}
+
+/* --- ESTILOS PARA O BOTÃO DE PASSO A PASSO (VERSÃO MINIMALISTA) --- */
+
+/* 1. Alinha o link principal e o botão do passo a passo lado a lado */
+.card ul li {
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+    margin-bottom: 8px;
+    padding-right: 5px; 
+}
+
+/* 2. Garante que o link principal ocupe o espaço necessário */
+.contato-rapido.link-principal {
+    flex-grow: 1; 
+    margin-right: 10px; 
+    white-space: normal;
+    font-size: 1em; 
+    font-weight: normal; 
+}
+
+/* 3. Estiliza o botão minimalista */
+.btn-passo-a-passo {
+    background: none; 
+    color: #888; 
+    padding: 4px 8px; 
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8em; 
+    font-weight: 500; 
+    transition: color 0.2s, text-decoration 0.2s; 
+    flex-shrink: 0; 
+    text-decoration: underline; 
+    text-underline-offset: 2px; 
+}
+
+.btn-passo-a-passo:hover {
+    color: #FFC94F; /* Ajustado para a cor de destaque hover */
+    text-decoration: underline; 
+}
+
+/* Estilo para quando o Passo a Passo estiver ativo (para navegabilidade) */
+.btn-passo-a-passo.active {
+    color: #FCBA28; /* Ajustado para a cor de destaque */
+    pointer-events: none; 
+    text-decoration: none; 
+}
+
+/* Garante que o botão de voltar no passo a passo seja proeminente */
+.card-btn.active {
+    margin-top: 20px;
+}
+
+/* --- ESTILOS PARA O FLUXO MAQUINA CHEGOU (CORRIGIDO) --- */
+/* Certifica que os botões de fluxo (Como Atender/Testes) ficam grandes e centralizados */
+.hierarquia #q1-fluxo-principal .botoes-fluxo {
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+}
+
+.hierarquia #q1-fluxo-principal .botoes-fluxo .card-btn {
+    flex: 1;
+    margin: 0 10px;
+    padding: 15px 10px;
+    font-size: 1.1em;
+    font-weight: bold;
+    white-space: nowrap; /* Solução para a quebra de texto anterior */
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* --- ESTILOS COMPLEMENTARES PARA O MENU DE MÁQUINAS (MINIMALISTA) --- */
+
+/* Estilo para os botões de categoria (Comunicação Visual, etc.) */
+.hierarquia .category-btn {
+    /* ALTERADO: Cor de fundo cinza escuro para minimalismo (era azul) */
+    background-color: #333; 
+    color: #f0f0f0;
+    font-size: 1em;
+    font-weight: bold;
+    text-align: left;
+    margin-top: 15px;
+    margin-bottom: 0; 
+    padding: 12px 15px;
+    width: 100%; 
+    border-radius: 6px 6px 0 0; /* Arredondado apenas em cima */
+    border: 1px solid #444;
+    border-bottom: none;
+}
+
+.hierarquia .category-btn:hover {
+    background-color: #3a3a3a;
+    color: #FCBA28; /* Destaque laranja no hover */
+}
+
+.hierarquia .category-btn.active {
+    background-color: #333;
+    color: #FCBA28; /* Destaque laranja quando ativo */
+    border-bottom: 1px solid #FCBA28; /* Linha laranja separadora */
+}
+
+/* Container do menu de modelos (a lista que se abre) */
+.maquina-menu {
+    border: 1px solid #444; 
+    border-top: none; 
+    padding: 10px;
+    background-color: #2b2b2b; /* Fundo um pouco mais claro que o botão */
+    border-radius: 0 0 6px 6px; /* Arredondado embaixo */
+    margin-bottom: 10px; 
+}
+
+/* Estilo para os botões individuais de modelo de máquina */
+.maquina-menu .card-btn.sub {
+    background-color: #242424; /* Fundo escuro para contraste */
+    color: #ccc;
+    font-size: 0.9em;
+    text-align: left;
+    margin-bottom: 5px;
+    border-radius: 4px;
+    border: 1px solid #3a3a3a;
+}
+
+.maquina-menu .card-btn.sub:hover {
+    background-color: #333;
+    color: #fff;
+    border-color: #555;
+}
+
+.maquina-menu .card-btn.sub.active {
+    background-color: #FCBA28; /* Laranja quando selecionado */
+    color: #000;
+    border-color: #FCBA28;
+}
